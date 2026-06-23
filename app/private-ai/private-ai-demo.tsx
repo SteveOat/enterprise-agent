@@ -4,7 +4,9 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import {
   AlertTriangle,
+  ArrowLeft,
   BadgeCheck,
+  Bot,
   Calculator,
   CheckCircle2,
   ClipboardList,
@@ -16,6 +18,7 @@ import {
   RefreshCcw,
   Send,
   Server,
+  Settings,
   ShieldCheck,
   Square,
   UserCog,
@@ -31,11 +34,11 @@ import {
 } from "@/components/ai-elements/message";
 import type { PrivateAiAccessProof } from "@/lib/private-ai/access";
 import {
+  DEMO_KIT_SECTIONS,
   DEMO_SCRIPT,
   FIRST_PROSPECTS,
   OFFER_BLOCKS,
   PASS_FAIL,
-  PRIVATE_AI_SECTIONS,
   RISK_LIST,
   TECH_STACK,
   type PrivateAiSectionId
@@ -46,6 +49,7 @@ import {
   type PrivateAiModelProvider,
   type PrivateAiRole
 } from "@/lib/private-ai/types";
+import { getRoleAgentProfile } from "@/lib/private-ai/role-agents";
 import { cn } from "@/lib/utils";
 
 type PrivateAiDemoProps = {
@@ -88,6 +92,39 @@ const ROLE_ICONS: Record<PrivateAiRole, typeof UserCog> = {
   Sales: Handshake
 };
 
+function getAgentToneClasses(role: PrivateAiRole) {
+  if (role === "Director") {
+    return {
+      card: "border-neutral-200 hover:border-neutral-400 focus:ring-neutral-100",
+      icon: "bg-neutral-100 text-neutral-900 group-hover:bg-neutral-950 group-hover:text-white",
+      cta: "text-neutral-900",
+      pill: "bg-neutral-950 text-white",
+      iconText: "text-neutral-800",
+      emptyIcon: "bg-neutral-100 text-neutral-800"
+    };
+  }
+
+  if (role === "Accountant") {
+    return {
+      card: "border-sky-100 hover:border-sky-300 focus:ring-sky-100",
+      icon: "bg-sky-50 text-sky-800 group-hover:bg-sky-100",
+      cta: "text-sky-800",
+      pill: "bg-sky-950 text-white",
+      iconText: "text-sky-700",
+      emptyIcon: "bg-sky-50 text-sky-800"
+    };
+  }
+
+  return {
+    card: "border-emerald-100 hover:border-emerald-300 focus:ring-emerald-100",
+    icon: "bg-emerald-50 text-emerald-800 group-hover:bg-emerald-100",
+    cta: "text-emerald-800",
+    pill: "bg-emerald-950 text-white",
+    iconText: "text-emerald-700",
+    emptyIcon: "bg-emerald-50 text-emerald-800"
+  };
+}
+
 const DEMO_PROMPTS: Array<{
   label: string;
   role: PrivateAiRole;
@@ -118,13 +155,14 @@ export function PrivateAiDemo({
   documents,
   providerConfig
 }: PrivateAiDemoProps) {
+  const [selectedRole, setSelectedRole] = useState<PrivateAiRole | null>(null);
   const [activeRole, setActiveRole] = useState<PrivateAiRole>("Sales");
   const [modelProvider, setModelProvider] =
     useState<PrivateAiModelProvider>(
       providerConfig.xai.configured ? "xai" : "local"
     );
   const [activeSection, setActiveSection] =
-    useState<PrivateAiSectionId>("demo");
+    useState<PrivateAiSectionId>("offer");
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<PrivateAiProviderStatus | null>(null);
   const [statusLoading, setStatusLoading] = useState(false);
@@ -133,7 +171,47 @@ export function PrivateAiDemo({
   );
   const [verificationLoading, setVerificationLoading] = useState(false);
   const [chatNotice, setChatNotice] = useState("");
+  const [activeDrawer, setActiveDrawer] = useState<"documents" | "proof" | "settings" | null>(null);
   const accessProof = accessProofByRole[activeRole];
+  const activeAgentProfile = getRoleAgentProfile(activeRole);
+  const activeAgentTone = getAgentToneClasses(activeRole);
+
+  // Minimal settings state for the drawer
+  const [settingsDraft, setSettingsDraft] = useState({
+    baseURL: providerConfig.local.baseURL,
+    model: providerConfig.local.model,
+    apiKey: "",
+  });
+
+  function applyLocalSettings(e: React.FormEvent) {
+    e.preventDefault();
+    // For minimal version we just trigger a status refresh with current draft
+    // The real local config logic can be expanded later
+    setStatus(null);
+    void refreshStatus();
+    setActiveDrawer(null);
+  }
+
+  const DRAWER_LABELS = {
+    documents: "Documents",
+    proof: "Access proof",
+    settings: "Model settings",
+  } as const;
+
+  function selectRole(role: PrivateAiRole) {
+    setSelectedRole(role);
+    setActiveRole(role);
+    setMessages([]);
+    setInput("");
+    setChatNotice("");
+  }
+
+  function returnToRoleSelection() {
+    setSelectedRole(null);
+    setMessages([]);
+    setInput("");
+    setChatNotice("");
+  }
   const transport = useMemo(
     () =>
       new DefaultChatTransport<UIMessage>({
@@ -297,308 +375,293 @@ export function PrivateAiDemo({
     submitPrompt(input);
   }
 
+  if (!selectedRole) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#f4f6f4] px-6">
+        <div className="w-full max-w-3xl text-center">
+          <div className="mb-8">
+            <div className="mx-auto mb-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 text-xs font-semibold text-neutral-600 ring-1 ring-neutral-200">
+              Private AI Document Demo
+            </div>
+            <h1 className="text-3xl font-semibold tracking-tight">Choose your role</h1>
+            <p className="mt-2 text-sm text-neutral-600">
+              Each role sees only its allowed documents. Click a card to start.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            {PRIVATE_AI_ROLES.map((role) => {
+              const Icon = ROLE_ICONS[role];
+              const profile = getRoleAgentProfile(role);
+              const tone = getAgentToneClasses(role);
+              return (
+                <button
+                  key={role}
+                  type="button"
+                  onClick={() => selectRole(role)}
+                  className={cn(
+                    "group flex flex-col items-start rounded-2xl border bg-white p-6 text-left transition focus:outline-none focus:ring-2 focus:ring-offset-2",
+                    tone.card
+                  )}
+                >
+                  <div className={cn("mb-4 rounded-full p-3", tone.icon)}>
+                    <Icon className="size-6" />
+                  </div>
+                  <div className="text-xl font-semibold">{profile.name}</div>
+                  <div className="mt-1 text-sm text-neutral-600">{profile.title}</div>
+                  <div className="mt-auto pt-8 text-xs font-medium text-neutral-500 group-hover:text-neutral-700">
+                    Enter chat →
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-[#f4f6f4] text-neutral-950">
-      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 lg:px-8">
-        <header className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
-                <ShieldCheck className="size-4" aria-hidden="true" />
-                Private AI Setup for Sensitive Company Documents
-              </div>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
-                Private document chat with visible role separation.
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600">
-                A boss-ready proof that a private/self-hosted model or Grok API
-                can answer from allowed company docs while Sales cannot access
-                Accountant data.
-              </p>
-            </div>
-
-            <div className="grid gap-3 text-sm lg:w-[32rem] xl:grid-cols-2">
-              <ProviderPanel
-                modelProvider={modelProvider}
-                onRefresh={refreshStatus}
-                onSelectProvider={changeModelProvider}
-                providerConfig={providerConfig}
-                providerAction={providerAction}
-                status={status}
-                statusLoading={statusLoading}
-              />
-              <button
-                className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-left transition hover:bg-white"
-                onClick={runVerification}
-                type="button"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 font-semibold">
-                    <LockKeyhole className="size-4 text-sky-700" />
-                    Access proof
-                  </span>
-                  <RefreshCcw
-                    className={cn(
-                      "size-4 text-neutral-500",
-                      verificationLoading && "animate-spin"
-                    )}
-                  />
-                </div>
-                <p className="mt-2 text-xs leading-5 text-neutral-600">
-                  {verification
-                    ? verification.ok
-                      ? "Sales retrieval is blocked from Accountant docs."
-                      : "A verification check failed."
-                    : "Run deterministic role-access checks."}
-                </p>
-              </button>
+      {/* Minimal top bar like OpenWebUI */}
+      <header className="sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={returnToRoleSelection}
+              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+            >
+              <ArrowLeft className="size-3.5" /> Change role
+            </button>
+            <div className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold", activeAgentTone.pill)}>
+              {(() => {
+                const Icon = ROLE_ICONS[activeRole];
+                return <Icon className="size-3.5" />;
+              })()}
+              {activeAgentProfile.name}
             </div>
           </div>
 
-          <PresentationStatusStrip
-            modelProvider={modelProvider}
-            providerAction={providerAction}
-            providerReady={providerReady}
-            statusLoading={statusLoading}
-            verification={verification}
-            verificationLoading={verificationLoading}
-          />
+          <div className="flex items-center gap-2">
+            {/* Minimal model selector in bar */}
+            <select
+              value={modelProvider}
+              onChange={(e) => changeModelProvider(e.target.value as PrivateAiModelProvider)}
+              className="rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs font-medium outline-none"
+            >
+              <option value="xai">Grok ({providerConfig.xai.model})</option>
+              <option value="local">Ollama / External</option>
+            </select>
 
-          <nav className="mt-5 flex flex-wrap gap-2">
-            {PRIVATE_AI_SECTIONS.map((section) => (
-              <button
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-semibold transition",
-                  activeSection === section.id
-                    ? "bg-neutral-950 text-white"
-                    : "border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
-                )}
-                key={section.id}
-                onClick={() => setActiveSection(section.id)}
-                type="button"
-              >
-                {section.label}
+            <button
+              onClick={() => setActiveDrawer("documents")}
+              className="rounded-md border border-neutral-200 bg-white px-3 py-1 text-xs font-medium hover:bg-neutral-50"
+            >
+              Documents
+            </button>
+            <button
+              onClick={() => setActiveDrawer("proof")}
+              className="rounded-md border border-neutral-200 bg-white px-3 py-1 text-xs font-medium hover:bg-neutral-50"
+            >
+              Access proof
+            </button>
+            <button
+              onClick={() => setActiveDrawer("settings")}
+              className="rounded-md border border-neutral-200 bg-white px-3 py-1 text-xs font-medium hover:bg-neutral-50"
+            >
+              Model settings
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ONE minimal centered chatbox only */}
+      <div className="mx-auto w-full max-w-3xl px-4 pt-6">
+        <section className="flex h-[calc(100vh-5rem)] flex-col rounded-xl border border-neutral-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b px-4 py-3 text-sm font-semibold">
+            <div className="flex items-center gap-2">
+              <Bot className={cn("size-4", activeAgentTone.iconText)} />
+              {activeAgentProfile.name}
+            </div>
+            {isBusy && (
+              <button onClick={stop} type="button" className="rounded-md border px-2 py-0.5 text-xs">
+                <Square className="inline size-3.5" /> Stop
               </button>
-            ))}
-          </nav>
-        </header>
+            )}
+          </div>
 
-        {activeSection === "demo" ? (
-          <section className="grid min-h-[42rem] gap-5 lg:grid-cols-[18rem_minmax(0,1fr)_20rem]">
-            <aside className="flex flex-col gap-5">
-              <section className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
-                <h2 className="flex items-center gap-2 text-sm font-semibold">
-                  <Users className="size-4 text-emerald-700" />
-                  Demo role
-                </h2>
-                <div className="mt-3 grid gap-2">
-                  {PRIVATE_AI_ROLES.map((role) => {
-                    const Icon = ROLE_ICONS[role];
-
-                    return (
-                      <button
-                        className={cn(
-                          "flex items-center justify-between rounded-md border px-3 py-2 text-left text-sm transition",
-                          activeRole === role
-                            ? "border-neutral-950 bg-neutral-950 text-white"
-                            : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
-                        )}
-                        key={role}
-                        onClick={() => changeRole(role)}
-                        type="button"
-                      >
-                        <span className="inline-flex items-center gap-2 font-semibold">
-                          <Icon className="size-4" aria-hidden="true" />
-                          {role}
-                        </span>
-                        <span className="text-xs opacity-80">
-                          {accessProofByRole[role].visibleDocuments.length} docs
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-
-              <DemoScriptPanel />
-              <DocumentPanel
-                blockedDocuments={accessProof.blockedDocuments}
-                documents={documents}
-                visibleDocuments={accessProof.visibleDocuments}
-              />
-              <AccessProofPanel
-                role={activeRole}
-                verification={verification}
-              />
-            </aside>
-
-            <section className="flex min-h-0 flex-col rounded-lg border border-neutral-200 bg-white shadow-sm">
-              <div className="border-b border-neutral-200 p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h2 className="flex items-center gap-2 text-base font-semibold">
-                      <Database className="size-4 text-emerald-700" />
-                      Chat with allowed company docs
-                    </h2>
-                    <p className="mt-1 text-sm text-neutral-600">
-                      Current role: {activeRole}. Blocked docs are filtered
-                      before retrieval and prompt construction.
-                    </p>
-                  </div>
-                  {isBusy ? (
-                    <button
-                      className="inline-flex items-center gap-2 rounded-md border border-neutral-300 px-3 py-2 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50"
-                      onClick={stop}
-                      type="button"
-                    >
-                      <Square className="size-4" aria-hidden="true" />
-                      Stop
-                    </button>
-                  ) : null}
-                </div>
-
-                <div className="mt-3 grid gap-2 md:grid-cols-3">
-                  {DEMO_PROMPTS.map((item) => (
-                    <button
-                      className="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-left text-xs transition hover:bg-white disabled:opacity-50"
-                      disabled={isBusy}
-                      key={item.label}
-                      onClick={() => loadDemoPrompt(item.role, item.prompt)}
-                      type="button"
-                    >
-                      <span className="block font-semibold text-neutral-900">
-                        {item.label}
-                      </span>
-                      <span className="mt-1 block text-neutral-600">
-                        {item.role}: {item.prompt}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
+            {messages.length === 0 ? (
+              <div className="flex h-full items-center justify-center text-center text-sm text-neutral-500">
+                Chat with the {activeRole} agent.
               </div>
-
-              {!providerReady ? (
-                <div className="mx-4 mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                  <p className="font-semibold">Live chat is blocked for setup.</p>
-                  <p className="mt-1 leading-6">
-                    {providerAction}. Role visibility and access proof still
-                    work without the model.
-                  </p>
-                </div>
-              ) : null}
-
-              <div className="min-h-0 flex-1 overflow-y-auto p-4">
-                {messages.length === 0 ? (
-                  <div className="flex min-h-80 flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center">
-                    <Radio className="size-10 text-emerald-700" />
-                    <h3 className="mt-3 text-lg font-semibold">
-                      {providerReady
-                        ? `Ask from the ${activeRole} role`
-                        : "Model provider setup required"}
-                    </h3>
-                    <p className="mt-2 max-w-md text-sm leading-6 text-neutral-600">
-                      {providerReady
-                        ? `Try the blocked Sales payroll query using ${getProviderLabel(modelProvider)}, then switch to Accountant or Director and ask the same topic.`
-                        : `${providerAction}, then rerun the status check to enable live chat.`}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="space-y-5">
-                    {messages.map((message) => (
-                      <Message from={message.role} key={message.id}>
-                        <MessageContent
-                          className={
-                            message.role === "user"
-                              ? "bg-neutral-950 text-white"
-                              : "rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-neutral-900"
-                          }
-                        >
-                          {message.parts.map((part, index) => {
-                            if (part.type !== "text") {
-                              return null;
-                            }
-
-                            return (
-                              <MessageResponse
-                                className={
-                                  message.role === "user"
-                                    ? "prose-invert"
-                                    : "prose-neutral"
-                                }
-                                key={`${message.id}-${index}`}
-                              >
-                                {part.text}
-                              </MessageResponse>
-                            );
-                          })}
-                        </MessageContent>
-                      </Message>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {error ? (
-                <div className="mx-4 mb-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-                  {error.message}
-                </div>
-              ) : null}
-              {chatNotice ? (
-                <div className="mx-4 mb-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
-                  {chatNotice}
-                </div>
-              ) : null}
-
-              <form className="border-t border-neutral-200 p-4" onSubmit={handleSubmit}>
-                <div className="flex items-end gap-3 rounded-lg border border-neutral-300 bg-white p-2 focus-within:border-emerald-700 focus-within:ring-4 focus-within:ring-emerald-100">
-                  <textarea
-                    className="max-h-32 min-h-12 flex-1 resize-none bg-transparent px-2 py-2 text-sm leading-6 outline-none placeholder:text-neutral-400"
-                    disabled={!providerReady || isBusy}
-                    onChange={(event) => setInput(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" && !event.shiftKey) {
-                        event.preventDefault();
-                        event.currentTarget.form?.requestSubmit();
+            ) : (
+              <div className="space-y-4">
+                {messages.map((message) => (
+                  <Message from={message.role} key={message.id}>
+                    <MessageContent
+                      className={
+                        message.role === "user"
+                          ? "bg-neutral-950 text-white"
+                          : "rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-neutral-900"
                       }
-                    }}
-                    placeholder={
-                      providerReady
-                        ? "Ask about pricing, strategy, or restricted finance details..."
-                        : "Select or configure a model provider to enable live chat."
-                    }
-                    value={input}
-                  />
-                  <button
-                    className="inline-flex size-10 items-center justify-center rounded-md bg-neutral-950 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
-                    disabled={!input.trim() || !providerReady || isBusy}
-                    title="Send message"
-                    type="submit"
-                  >
-                    <Send className="size-4" aria-hidden="true" />
-                    <span className="sr-only">Send message</span>
-                  </button>
-                </div>
-              </form>
-            </section>
+                    >
+                      {message.parts.map((part, i) =>
+                        part.type === "text" ? (
+                          <MessageResponse key={i}>{part.text}</MessageResponse>
+                        ) : null
+                      )}
+                    </MessageContent>
+                  </Message>
+                ))}
+              </div>
+            )}
+          </div>
 
-            <PipelineTracePanel
-              activeRole={activeRole}
-              accessProof={accessProof}
-              isBusy={isBusy}
-              messages={messages}
-              pipelineQuestion={pipelineQuestion}
-              policyDenied={policyDenied}
-              providerAction={providerAction}
-              providerReady={providerReady}
-              salesBlockedVerified={salesBlockedVerified}
-              verification={verification}
-            />
-          </section>
-        ) : (
-          <StaticSection activeSection={activeSection} />
-        )}
+          <form className="border-t p-3" onSubmit={handleSubmit}>
+            <div className="flex items-end gap-2 rounded-lg border border-neutral-300 bg-white p-2">
+              <textarea
+                className="max-h-36 min-h-11 flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none"
+                disabled={!providerReady || isBusy}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    e.currentTarget.form?.requestSubmit();
+                  }
+                }}
+                placeholder={providerReady ? "Type a message..." : "Configure model first..."}
+                value={input}
+              />
+              <button
+                type="submit"
+                disabled={!input.trim() || !providerReady || isBusy}
+                className="inline-flex size-9 items-center justify-center rounded-md bg-neutral-950 text-white disabled:bg-neutral-300"
+              >
+                <Send className="size-4" />
+              </button>
+            </div>
+          </form>
+        </section>
       </div>
+
+      {/* Drawers - only opened from top bar buttons */}
+      <Drawer
+        onClose={() => setActiveDrawer(null)}
+        open={activeDrawer !== null}
+        title={activeDrawer ? DRAWER_LABELS[activeDrawer] : ""}
+        widthClassName="max-w-xl"
+      >
+        {activeDrawer === "documents" && (
+          <div className="space-y-3 text-sm">
+            <div>
+              <div className="font-semibold">Visible to {activeRole}</div>
+              <ul className="mt-1 list-disc pl-5">
+                {accessProof.visibleDocuments.map((d) => (
+                  <li key={d.id}>{d.title}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="font-semibold text-amber-700">Blocked</div>
+              <ul className="mt-1 list-disc pl-5 text-neutral-600">
+                {accessProof.blockedDocuments.map((d) => (
+                  <li key={d.id}>{d.title}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {activeDrawer === "proof" && (
+          <div className="text-sm">
+            <p className="mb-2 font-semibold">Access proof for {activeRole}</p>
+            <p className="text-neutral-600">
+              Role separation is enforced server-side. Blocked documents never enter retrieval or the prompt.
+            </p>
+            {verification && (
+              <pre className="mt-3 overflow-auto rounded bg-neutral-50 p-2 text-xs">
+                {JSON.stringify(verification, null, 2)}
+              </pre>
+            )}
+          </div>
+        )}
+
+        {activeDrawer === "settings" && (
+          <div className="space-y-4 text-sm">
+            <div>
+              <label className="block text-xs font-medium text-neutral-500">Provider</label>
+              <select
+                value={modelProvider}
+                onChange={(e) => changeModelProvider(e.target.value as PrivateAiModelProvider)}
+                className="mt-1 w-full rounded border p-2 text-sm"
+              >
+                <option value="xai">Grok</option>
+                <option value="local">Ollama / External</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-neutral-500">Base URL (for local)</label>
+              <input
+                className="mt-1 w-full rounded border p-2 text-sm"
+                value={settingsDraft.baseURL}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, baseURL: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-neutral-500">Model</label>
+              <input
+                className="mt-1 w-full rounded border p-2 text-sm"
+                value={settingsDraft.model}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, model: e.target.value })}
+              />
+            </div>
+            <button
+              onClick={() => {
+                setActiveDrawer(null);
+                void refreshStatus();
+              }}
+              className="w-full rounded bg-neutral-950 py-2 text-sm text-white"
+            >
+              Apply &amp; Check
+            </button>
+          </div>
+        )}
+      </Drawer>
     </main>
+  );
+}
+
+// Minimal Drawer component for the top-bar buttons
+function Drawer({
+  children,
+  onClose,
+  open,
+  title,
+  widthClassName = "max-w-xl",
+}: {
+  children: ReactNode;
+  onClose: () => void;
+  open: boolean;
+  title: string;
+  widthClassName?: string;
+}) {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex">
+      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div
+        className={`relative ml-auto h-full w-full overflow-y-auto bg-white shadow-xl ${widthClassName}`}
+      >
+        <div className="flex items-center justify-between border-b p-4">
+          <div className="text-sm font-semibold">{title}</div>
+          <button onClick={onClose} className="text-sm text-neutral-500 hover:text-neutral-800">
+            Close
+          </button>
+        </div>
+        <div className="p-4">{children}</div>
+      </div>
+    </div>
   );
 }
 

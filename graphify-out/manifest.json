@@ -1,0 +1,282 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1782110788.8174784,
+    "ast_hash": "c2264b213f3052249e76a141d5e7845e",
+    "semantic_hash": ""
+  },
+  "app/api/private-ai/chat/route.ts": {
+    "mtime": 1782193602.7606256,
+    "ast_hash": "0a31fb6490dbd5255bd5b3dacd490ccf",
+    "semantic_hash": ""
+  },
+  "app/api/private-ai/status/route.ts": {
+    "mtime": 1782193615.1681101,
+    "ast_hash": "cd2400f6528b77b10165e7add1ccfccb",
+    "semantic_hash": ""
+  },
+  "app/api/private-ai/verify/route.ts": {
+    "mtime": 1781776284.127865,
+    "ast_hash": "06cf0d05afe93d242d211886fca152bd",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1782117401.725879,
+    "ast_hash": "001458ddd3a376485baf3f89c27d63a8",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1781777998.0273538,
+    "ast_hash": "524635da2d0a759e8f34fa40961b0119",
+    "semantic_hash": ""
+  },
+  "app/private-ai/page.tsx": {
+    "mtime": 1782196293.0032976,
+    "ast_hash": "291dab2466a08043b034af898493927d",
+    "semantic_hash": ""
+  },
+  "app/private-ai/private-ai-demo.tsx": {
+    "mtime": 1782196905.5488887,
+    "ast_hash": "a00970ebeaf5cfe7ea9bcc6249e964dd",
+    "semantic_hash": ""
+  },
+  "components/ai-elements/message.tsx": {
+    "mtime": 1782118223.3805277,
+    "ast_hash": "e1e885bf94d53594e2f5e335b028c0b3",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1779179404.1679828,
+    "ast_hash": "f2aa5ed652ed3ca9c3f6f0328ce05201",
+    "semantic_hash": ""
+  },
+  "lib/agents/private-ai.ts": {
+    "mtime": 1782196736.011108,
+    "ast_hash": "f38a809dd20d86222cce27a945155366",
+    "semantic_hash": ""
+  },
+  "lib/agents/types.ts": {
+    "mtime": 1782196692.2358222,
+    "ast_hash": "1f34ad57b8837248cd306d1de87514c7",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/access.ts": {
+    "mtime": 1781772705.1073816,
+    "ast_hash": "abf2c2176107a96ef4872c47c4fc23f0",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/demo-content.ts": {
+    "mtime": 1782117502.1868584,
+    "ast_hash": "4662b158470ead0468deb88f4122916c",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/documents.ts": {
+    "mtime": 1781772730.2653806,
+    "ast_hash": "573773b66d322c1834c6d1f3c6d9acd0",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/local-provider.ts": {
+    "mtime": 1782196705.2188294,
+    "ast_hash": "9a7949a9ef4590725a976d87bf815abf",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/policy.ts": {
+    "mtime": 1781776199.614357,
+    "ast_hash": "06ac52f1c1d942521dd5f4a1ba32357c",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/retrieval.ts": {
+    "mtime": 1781600077.4193761,
+    "ast_hash": "3878f2aa7e64b9dd1e954642fda7bf0e",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/types.ts": {
+    "mtime": 1781772696.9573808,
+    "ast_hash": "70173ef9139f34e7e6eb5de4aa3e4d2e",
+    "semantic_hash": ""
+  },
+  "lib/utils.ts": {
+    "mtime": 1779181527.942504,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": ""
+  },
+  "next-env.d.ts": {
+    "mtime": 1782195550.3058574,
+    "ast_hash": "2a74d3909800ca5467fa83b0ab4a4890",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1779180728.998638,
+    "ast_hash": "269755b5c20c6b009779cd86460ae296",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1782118162.2277648,
+    "ast_hash": "2b32664ddecb4d0e0da7910887d311d8",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1779180633.5831096,
+    "ast_hash": "8dd672b9d91ac7dab21a2d85c86f10f6",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1779180682.4729474,
+    "ast_hash": "1764ca60a29cfee73b42b826d533fe97",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1782193932.5944314,
+    "ast_hash": "60ea520e3c608f067d2e6bb93204f710",
+    "semantic_hash": ""
+  },
+  "SPEC.md": {
+    "mtime": 1782193939.3235793,
+    "ast_hash": "2897d17edf3910b4807c19c3777a9bec",
+    "semantic_hash": ""
+  },
+  "agents.md": {
+    "mtime": 1782116459.6293533,
+    "ast_hash": "3b07dfab40f7c88c86971ac7a77cfd52",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/accounting/accounts-receivable-aging.md": {
+    "mtime": 1781772358.4454422,
+    "ast_hash": "ca850a1880ffdeec04ef629ae37eead0",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/accounting/payroll-and-labor-costs.md": {
+    "mtime": 1781772358.4434457,
+    "ast_hash": "7c1d0744bd6eb39b5618208701890923",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/accounting/unit-economics-and-margin.md": {
+    "mtime": 1781772358.4464414,
+    "ast_hash": "2b2f0c85809eb5503186621e259b3a15",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/context.md": {
+    "mtime": 1781772358.4314413,
+    "ast_hash": "3f8a68d02b61a89afc22310c6b006ed0",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/director/board-risk-notes.md": {
+    "mtime": 1781772358.4404464,
+    "ast_hash": "59277a5d80077a317316c387aa37bd1a",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/director/customer-and-margin-review.md": {
+    "mtime": 1781772358.4364426,
+    "ast_hash": "5cdb8269e06a18b17f1460a56012396e",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/director/strategy-and-kpis.md": {
+    "mtime": 1781772358.435442,
+    "ast_hash": "f30638366b12eff330dafe1d1dc7779c",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/inventory/inventory-control-policy.md": {
+    "mtime": 1781772358.4644403,
+    "ast_hash": "962509cc7fa2050a87514e2315c97db3",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/inventory/supplier-list-and-lead-times.md": {
+    "mtime": 1781772358.466442,
+    "ast_hash": "3b23cdf25cbc1ca83d9f15b0ecd58526",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/maintenance/machine-downtime-log.md": {
+    "mtime": 1781772358.4694407,
+    "ast_hash": "c9c2b28f6cb523122207d114259b4045",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/maintenance/preventive-maintenance-plan.md": {
+    "mtime": 1781772358.467441,
+    "ast_hash": "0414d5c4d8cb3e0cd3359a5db2648c89",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/production/bom-product-apc-100.md": {
+    "mtime": 1781772358.4534407,
+    "ast_hash": "5a20b1f9e346f0f109d13c372b48963c",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/production/production-schedule.md": {
+    "mtime": 1781772358.454444,
+    "ast_hash": "26d9315278392da21d277cf587540cfc",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/production/work-order-process.md": {
+    "mtime": 1781772358.4524403,
+    "ast_hash": "f2c65f7f46bf77dce576b03568ec1ba0",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/quality/inspection-checklist.md": {
+    "mtime": 1781772358.456441,
+    "ast_hash": "4431515b76de2e566fa9d06ccdecb598",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/quality/nonconformance-and-capa.md": {
+    "mtime": 1781772358.4574418,
+    "ast_hash": "901b9cc64c0bf2aa10290b14bcd3ebe1",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/quality/quality-manual-summary.md": {
+    "mtime": 1781772358.4554412,
+    "ast_hash": "a874894bda3b99e929efe00e1270d7af",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/safety/machine-guarding-and-ppe.md": {
+    "mtime": 1781772358.4624512,
+    "ast_hash": "4329046eb9f296e4f44883fac880785e",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/safety/safety-program.md": {
+    "mtime": 1781772358.4614532,
+    "ast_hash": "d8a95920016fa87b886056796b3ccdf3",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/sales/crm-opportunities.md": {
+    "mtime": 1781772358.4504404,
+    "ast_hash": "c262bf5a46b6379668caa5a5d12ac8f0",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/sales/customer-faq.md": {
+    "mtime": 1781772358.4494417,
+    "ast_hash": "2f0c54463b65055c5448b9cc28fce804",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/sales/pricing-sheet.md": {
+    "mtime": 1781772358.4484403,
+    "ast_hash": "21ea44ba733d27134a89854f0bf821d2",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/shared/company-overview.md": {
+    "mtime": 1781772358.4324424,
+    "ast_hash": "24a9a479891b12ad68408232e6a61a23",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/shared/customer-commitments.md": {
+    "mtime": 1781772358.434442,
+    "ast_hash": "9c1be624209820a1d614138ed5fdf3a6",
+    "semantic_hash": ""
+  },
+  "private-ai-docs/aurora-precision-components/shared/product-catalog.md": {
+    "mtime": 1781772358.434442,
+    "ast_hash": "5a7b631b47be67451b2bf7522e65b308",
+    "semantic_hash": ""
+  },
+  "components/private-ai/source-of-truth.tsx": {
+    "mtime": 1782196444.9209812,
+    "ast_hash": "c8136fd2ff3180d3dd281b04edab1e5e",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/role-agents.ts": {
+    "mtime": 1782196684.9667504,
+    "ast_hash": "7bc2f4757a171947ffd77760e3fe7729",
+    "semantic_hash": ""
+  },
+  "lib/private-ai/truth-dashboard.ts": {
+    "mtime": 1782196205.9795692,
+    "ast_hash": "c0f32c4fd97ca5a8d1625968d8beff0a",
+    "semantic_hash": ""
+  }
+}

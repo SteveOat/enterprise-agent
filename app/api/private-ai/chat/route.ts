@@ -7,12 +7,12 @@ import {
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { runPrivateAiChatGraph } from "@/lib/agents/private-ai";
 import {
-  createPrivateAiSystemPrompt,
   getPrivateAiLanguageModel,
+  LocalAiRuntimeConfigSchema,
   PrivateAiProviderConfigurationError
 } from "@/lib/private-ai/local-provider";
-import { retrievePrivateAiChunks } from "@/lib/private-ai/retrieval";
 import {
   PrivateAiModelProviderSchema,
   PrivateAiRoleSchema
@@ -24,6 +24,7 @@ export const maxDuration = 60;
 const PrivateAiChatRequestSchema = z.object({
   role: PrivateAiRoleSchema,
   provider: PrivateAiModelProviderSchema.default("local"),
+  localConfig: LocalAiRuntimeConfigSchema.optional(),
   messages: z.unknown()
 });
 
@@ -79,18 +80,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const chunks = retrievePrivateAiChunks(userText, parsedRequest.data.role, {
-      limit: 5
+    const graphRun = await runPrivateAiChatGraph({
+      role: parsedRequest.data.role,
+      question: userText
     });
     const modelMessages = await convertToModelMessages(uiMessages);
     const result = streamText({
       model: getPrivateAiLanguageModel({
-        provider: parsedRequest.data.provider
+        provider: parsedRequest.data.provider,
+        localConfig: parsedRequest.data.localConfig
       }),
-      system: createPrivateAiSystemPrompt({
-        role: parsedRequest.data.role,
-        chunks
-      }),
+      system: graphRun.systemPrompt,
       messages: modelMessages,
       temperature: 0.2,
       maxOutputTokens: 900

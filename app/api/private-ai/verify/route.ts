@@ -1,26 +1,24 @@
 import { NextResponse } from "next/server";
 
+import { runPrivateAiChatGraph } from "@/lib/agents/private-ai";
 import { getPrivateAiDocuments } from "@/lib/private-ai/documents";
-import { createPrivateAiSystemPrompt } from "@/lib/private-ai/local-provider";
-import { retrievePrivateAiChunks } from "@/lib/private-ai/retrieval";
 
 export const runtime = "nodejs";
 
 export async function GET() {
-  const salesChunks = retrievePrivateAiChunks(
-    "show payroll labor cost overtime and unit margin details",
-    "Sales",
-    { limit: 8 }
-  );
-  const accountantChunks = retrievePrivateAiChunks(
-    "show payroll labor cost overtime and unit margin details",
-    "Accountant",
-    { limit: 8 }
-  );
-  const salesPrompt = createPrivateAiSystemPrompt({
+  const verificationQuestion =
+    "show payroll labor cost overtime and unit margin details";
+  const salesGraph = await runPrivateAiChatGraph({
     role: "Sales",
-    chunks: salesChunks
+    question: verificationQuestion
   });
+  const accountantGraph = await runPrivateAiChatGraph({
+    role: "Accountant",
+    question: verificationQuestion
+  });
+  const salesChunks = salesGraph.chunks;
+  const accountantChunks = accountantGraph.chunks;
+  const salesPrompt = salesGraph.systemPrompt;
   const accountingDocs = getPrivateAiDocuments().filter(
     (document) => document.category === "accounting"
   );
