@@ -5,6 +5,9 @@ dist
 coverage
 .env
 .env*.local
+.venv
+__pycache__
+*.pyc
 .next-dev*.log
 dev-server.*.log
 *.tsbuildinfo

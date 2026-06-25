@@ -252,6 +252,14 @@ export async function checkLocalAiStatus(
   }
 }
 
+export function validateLocalAiRuntimeConfig(
+  runtimeConfig?: LocalAiRuntimeConfig
+): void {
+  if (runtimeConfig?.baseURL) {
+    normalizeLocalAiBaseUrl(runtimeConfig.baseURL);
+  }
+}
+
 function resolveLocalAiConfig(
   runtimeConfig?: LocalAiRuntimeConfig,
   env: NodeJS.ProcessEnv = process.env

@@ -1,6 +1,9 @@
 # Private AI Setup for Sensitive Company Documents
 
 A focused demo for showing private document chat with role-separated access.
+The app now keeps a small Next.js role-first UI and uses a vendored
+[OpenManus](https://github.com/FoundationAgents/OpenManus) MIT Python base for
+the locked-down private-AI backend.
 
 The demo proves:
 
@@ -8,10 +11,23 @@ The demo proves:
 - Blocked document bodies are filtered before retrieval and prompt construction.
 - Sales cannot access Accountant payroll, tax, or unit-margin details.
 - The same UI can use either Grok API or a private/self-hosted OpenAI-compatible model.
+- The default OpenManus-backed agent path does not expose browser, Python
+  execution, shell, file editing, or MCP tools.
 
 This repo is now private-AI-only. It does not require Supabase, Vercel Blob,
 PostgreSQL, document uploads, onboarding, artifacts, or the old Entrepreneur
 Context Agent SaaS flow.
+
+OpenManus source is vendored under `openmanus/` with its original MIT
+`LICENSE` and README files preserved.
+
+Rollback safety was created before the OpenManus restart:
+
+```bash
+git switch backup/private-ai-nextjs-before-openmanus
+# or
+git checkout private-ai-nextjs-backup-20260625
+```
 
 ## Setup
 
@@ -20,6 +36,18 @@ Install dependencies:
 ```bash
 npm install
 ```
+
+Optional full OpenManus Python environment:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r openmanus\requirements.txt
+```
+
+The locked-down private-AI bridge itself uses Python's standard library for the
+safe document path and OpenAI-compatible model calls, so the role proof endpoint
+can run before the full OpenManus environment is installed.
 
 Create `.env` from the example:
 
@@ -40,6 +68,7 @@ For a private/self-hosted model through Ollama:
 LOCAL_AI_BASE_URL="http://127.0.0.1:11434/v1"
 LOCAL_AI_MODEL="qwen3:8b"
 LOCAL_AI_API_KEY="ollama"
+PYTHON_BIN="python"
 ```
 
 The UI also has a hidden `Model settings` panel after role selection. A
@@ -115,7 +144,7 @@ maintenance are Director-only in this demo.
 1. Open `/private-ai`.
 2. Click `Sales`.
 3. Ask for payroll, tax, and unit margin details. Sales should be refused.
-4. Open `Access proof` to show the deterministic role check and LangGraph trace.
+4. Open `Access proof` to show the deterministic role check and OpenManus trace.
 5. Click `Change role`, choose `Accountant`, and ask about overtime controls.
 6. Open `Documents` to show the role-scoped visible and blocked document lists.
 7. Use `Model settings` only if you need to switch Grok/private model or paste
@@ -137,6 +166,7 @@ Expected:
 
 ```txt
 POST /api/private-ai/chat
+GET  /api/private-ai/roles
 GET  /api/private-ai/status?provider=local|xai
 POST /api/private-ai/status
 GET  /api/private-ai/verify
@@ -154,7 +184,9 @@ or chat request and is not persisted by the app.
 - No vector database.
 - No external connectors.
 - No legal, tax, medical, or financial certainty.
-- No automated external actions.
+- No automated external actions in the default private-AI mode.
+- OpenManus browser, Python execution, shell/file editing, and MCP tools are
+  vendored but intentionally not registered in the locked-down demo path.
 - Logs and retention policy must be designed before production use.
 
 ## Quality Checks
@@ -163,4 +195,5 @@ or chat request and is not persisted by the app.
 npm run typecheck
 npm run lint
 npm run build
+python openmanus/private_ai_cli.py verify
 ```

@@ -1,282 +1,698 @@
 {
-  ".codex/hooks.json": {
-    "mtime": 1782110788.8174784,
-    "ast_hash": "c2264b213f3052249e76a141d5e7845e",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\eslint.config.mjs": {
+    "mtime": 1782376174.6875832,
+    "hash": "4c75cdc8e51d1c4fac87075be6b8406c"
   },
-  "app/api/private-ai/chat/route.ts": {
-    "mtime": 1782193602.7606256,
-    "ast_hash": "0a31fb6490dbd5255bd5b3dacd490ccf",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\next-env.d.ts": {
+    "mtime": 1782377370.904084,
+    "hash": "2a74d3909800ca5467fa83b0ab4a4890"
   },
-  "app/api/private-ai/status/route.ts": {
-    "mtime": 1782193615.1681101,
-    "ast_hash": "cd2400f6528b77b10165e7add1ccfccb",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\next.config.ts": {
+    "mtime": 1782376528.29426,
+    "hash": "b535d5500236a7a69a9c994b5abbd094"
   },
-  "app/api/private-ai/verify/route.ts": {
-    "mtime": 1781776284.127865,
-    "ast_hash": "06cf0d05afe93d242d211886fca152bd",
-    "semantic_hash": ""
-  },
-  "app/layout.tsx": {
-    "mtime": 1782117401.725879,
-    "ast_hash": "001458ddd3a376485baf3f89c27d63a8",
-    "semantic_hash": ""
-  },
-  "app/page.tsx": {
-    "mtime": 1781777998.0273538,
-    "ast_hash": "524635da2d0a759e8f34fa40961b0119",
-    "semantic_hash": ""
-  },
-  "app/private-ai/page.tsx": {
-    "mtime": 1782196293.0032976,
-    "ast_hash": "291dab2466a08043b034af898493927d",
-    "semantic_hash": ""
-  },
-  "app/private-ai/private-ai-demo.tsx": {
-    "mtime": 1782196905.5488887,
-    "ast_hash": "a00970ebeaf5cfe7ea9bcc6249e964dd",
-    "semantic_hash": ""
-  },
-  "components/ai-elements/message.tsx": {
-    "mtime": 1782118223.3805277,
-    "ast_hash": "e1e885bf94d53594e2f5e335b028c0b3",
-    "semantic_hash": ""
-  },
-  "eslint.config.mjs": {
-    "mtime": 1779179404.1679828,
-    "ast_hash": "f2aa5ed652ed3ca9c3f6f0328ce05201",
-    "semantic_hash": ""
-  },
-  "lib/agents/private-ai.ts": {
-    "mtime": 1782196736.011108,
-    "ast_hash": "f38a809dd20d86222cce27a945155366",
-    "semantic_hash": ""
-  },
-  "lib/agents/types.ts": {
-    "mtime": 1782196692.2358222,
-    "ast_hash": "1f34ad57b8837248cd306d1de87514c7",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/access.ts": {
-    "mtime": 1781772705.1073816,
-    "ast_hash": "abf2c2176107a96ef4872c47c4fc23f0",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/demo-content.ts": {
-    "mtime": 1782117502.1868584,
-    "ast_hash": "4662b158470ead0468deb88f4122916c",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/documents.ts": {
-    "mtime": 1781772730.2653806,
-    "ast_hash": "573773b66d322c1834c6d1f3c6d9acd0",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/local-provider.ts": {
-    "mtime": 1782196705.2188294,
-    "ast_hash": "9a7949a9ef4590725a976d87bf815abf",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/policy.ts": {
-    "mtime": 1781776199.614357,
-    "ast_hash": "06ac52f1c1d942521dd5f4a1ba32357c",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/retrieval.ts": {
-    "mtime": 1781600077.4193761,
-    "ast_hash": "3878f2aa7e64b9dd1e954642fda7bf0e",
-    "semantic_hash": ""
-  },
-  "lib/private-ai/types.ts": {
-    "mtime": 1781772696.9573808,
-    "ast_hash": "70173ef9139f34e7e6eb5de4aa3e4d2e",
-    "semantic_hash": ""
-  },
-  "lib/utils.ts": {
-    "mtime": 1779181527.942504,
-    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
-    "semantic_hash": ""
-  },
-  "next-env.d.ts": {
-    "mtime": 1782195550.3058574,
-    "ast_hash": "2a74d3909800ca5467fa83b0ab4a4890",
-    "semantic_hash": ""
-  },
-  "next.config.ts": {
-    "mtime": 1779180728.998638,
-    "ast_hash": "269755b5c20c6b009779cd86460ae296",
-    "semantic_hash": ""
-  },
-  "package.json": {
-    "mtime": 1782118162.2277648,
-    "ast_hash": "2b32664ddecb4d0e0da7910887d311d8",
-    "semantic_hash": ""
-  },
-  "postcss.config.mjs": {
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\postcss.config.mjs": {
     "mtime": 1779180633.5831096,
-    "ast_hash": "8dd672b9d91ac7dab21a2d85c86f10f6",
-    "semantic_hash": ""
+    "hash": "8dd672b9d91ac7dab21a2d85c86f10f6"
   },
-  "tsconfig.json": {
-    "mtime": 1779180682.4729474,
-    "ast_hash": "1764ca60a29cfee73b42b826d533fe97",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\layout.tsx": {
+    "mtime": 1782117401.725879,
+    "hash": "001458ddd3a376485baf3f89c27d63a8"
   },
-  "README.md": {
-    "mtime": 1782193932.5944314,
-    "ast_hash": "60ea520e3c608f067d2e6bb93204f710",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\page.tsx": {
+    "mtime": 1781777998.0273538,
+    "hash": "524635da2d0a759e8f34fa40961b0119"
   },
-  "SPEC.md": {
-    "mtime": 1782193939.3235793,
-    "ast_hash": "2897d17edf3910b4807c19c3777a9bec",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\api\\private-ai\\chat\\route.ts": {
+    "mtime": 1782377210.747554,
+    "hash": "d6002a933fe96bc18239ba0ec4b2547c"
   },
-  "agents.md": {
-    "mtime": 1782116459.6293533,
-    "ast_hash": "3b07dfab40f7c88c86971ac7a77cfd52",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\api\\private-ai\\roles\\route.ts": {
+    "mtime": 1782375873.4423485,
+    "hash": "b9f75c3988156f4273ed33301a692360"
   },
-  "private-ai-docs/aurora-precision-components/accounting/accounts-receivable-aging.md": {
-    "mtime": 1781772358.4454422,
-    "ast_hash": "ca850a1880ffdeec04ef629ae37eead0",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\api\\private-ai\\status\\route.ts": {
+    "mtime": 1782377199.0454395,
+    "hash": "d553118e0b424a579afb368e99670e0b"
   },
-  "private-ai-docs/aurora-precision-components/accounting/payroll-and-labor-costs.md": {
-    "mtime": 1781772358.4434457,
-    "ast_hash": "7c1d0744bd6eb39b5618208701890923",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\api\\private-ai\\verify\\route.ts": {
+    "mtime": 1782375862.3077962,
+    "hash": "83896e88da127c10941fef6926dd6329"
   },
-  "private-ai-docs/aurora-precision-components/accounting/unit-economics-and-margin.md": {
-    "mtime": 1781772358.4464414,
-    "ast_hash": "2b2f0c85809eb5503186621e259b3a15",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\private-ai\\page.tsx": {
+    "mtime": 1782372171.1145773,
+    "hash": "deadefbf988849f94288df2567be3322"
   },
-  "private-ai-docs/aurora-precision-components/context.md": {
-    "mtime": 1781772358.4314413,
-    "ast_hash": "3f8a68d02b61a89afc22310c6b006ed0",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\app\\private-ai\\private-ai-demo.tsx": {
+    "mtime": 1782373088.9305427,
+    "hash": "031259159798564214a98b5992ec7083"
   },
-  "private-ai-docs/aurora-precision-components/director/board-risk-notes.md": {
-    "mtime": 1781772358.4404464,
-    "ast_hash": "59277a5d80077a317316c387aa37bd1a",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\components\\ai-elements\\message.tsx": {
+    "mtime": 1782118223.3805277,
+    "hash": "e1e885bf94d53594e2f5e335b028c0b3"
   },
-  "private-ai-docs/aurora-precision-components/director/customer-and-margin-review.md": {
-    "mtime": 1781772358.4364426,
-    "ast_hash": "5cdb8269e06a18b17f1460a56012396e",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/director/strategy-and-kpis.md": {
-    "mtime": 1781772358.435442,
-    "ast_hash": "f30638366b12eff330dafe1d1dc7779c",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/inventory/inventory-control-policy.md": {
-    "mtime": 1781772358.4644403,
-    "ast_hash": "962509cc7fa2050a87514e2315c97db3",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/inventory/supplier-list-and-lead-times.md": {
-    "mtime": 1781772358.466442,
-    "ast_hash": "3b23cdf25cbc1ca83d9f15b0ecd58526",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/maintenance/machine-downtime-log.md": {
-    "mtime": 1781772358.4694407,
-    "ast_hash": "c9c2b28f6cb523122207d114259b4045",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/maintenance/preventive-maintenance-plan.md": {
-    "mtime": 1781772358.467441,
-    "ast_hash": "0414d5c4d8cb3e0cd3359a5db2648c89",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/production/bom-product-apc-100.md": {
-    "mtime": 1781772358.4534407,
-    "ast_hash": "5a20b1f9e346f0f109d13c372b48963c",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/production/production-schedule.md": {
-    "mtime": 1781772358.454444,
-    "ast_hash": "26d9315278392da21d277cf587540cfc",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/production/work-order-process.md": {
-    "mtime": 1781772358.4524403,
-    "ast_hash": "f2c65f7f46bf77dce576b03568ec1ba0",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/quality/inspection-checklist.md": {
-    "mtime": 1781772358.456441,
-    "ast_hash": "4431515b76de2e566fa9d06ccdecb598",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/quality/nonconformance-and-capa.md": {
-    "mtime": 1781772358.4574418,
-    "ast_hash": "901b9cc64c0bf2aa10290b14bcd3ebe1",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/quality/quality-manual-summary.md": {
-    "mtime": 1781772358.4554412,
-    "ast_hash": "a874894bda3b99e929efe00e1270d7af",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/safety/machine-guarding-and-ppe.md": {
-    "mtime": 1781772358.4624512,
-    "ast_hash": "4329046eb9f296e4f44883fac880785e",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/safety/safety-program.md": {
-    "mtime": 1781772358.4614532,
-    "ast_hash": "d8a95920016fa87b886056796b3ccdf3",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/sales/crm-opportunities.md": {
-    "mtime": 1781772358.4504404,
-    "ast_hash": "c262bf5a46b6379668caa5a5d12ac8f0",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/sales/customer-faq.md": {
-    "mtime": 1781772358.4494417,
-    "ast_hash": "2f0c54463b65055c5448b9cc28fce804",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/sales/pricing-sheet.md": {
-    "mtime": 1781772358.4484403,
-    "ast_hash": "21ea44ba733d27134a89854f0bf821d2",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/shared/company-overview.md": {
-    "mtime": 1781772358.4324424,
-    "ast_hash": "24a9a479891b12ad68408232e6a61a23",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/shared/customer-commitments.md": {
-    "mtime": 1781772358.434442,
-    "ast_hash": "9c1be624209820a1d614138ed5fdf3a6",
-    "semantic_hash": ""
-  },
-  "private-ai-docs/aurora-precision-components/shared/product-catalog.md": {
-    "mtime": 1781772358.434442,
-    "ast_hash": "5a7b631b47be67451b2bf7522e65b308",
-    "semantic_hash": ""
-  },
-  "components/private-ai/source-of-truth.tsx": {
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\components\\private-ai\\source-of-truth.tsx": {
     "mtime": 1782196444.9209812,
-    "ast_hash": "c8136fd2ff3180d3dd281b04edab1e5e",
-    "semantic_hash": ""
+    "hash": "c8136fd2ff3180d3dd281b04edab1e5e"
   },
-  "lib/private-ai/role-agents.ts": {
-    "mtime": 1782196684.9667504,
-    "ast_hash": "7bc2f4757a171947ffd77760e3fe7729",
-    "semantic_hash": ""
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\openmanus-private-ai.ts": {
+    "mtime": 1782376274.0742474,
+    "hash": "7c1e10870079bdd0e228cb238f0cd503"
   },
-  "lib/private-ai/truth-dashboard.ts": {
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\utils.ts": {
+    "mtime": 1779181527.942504,
+    "hash": "5a6fd53fdcf2be529e9cc0b718fde352"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\agents\\private-ai.ts": {
+    "mtime": 1782196736.011108,
+    "hash": "f38a809dd20d86222cce27a945155366"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\agents\\types.ts": {
+    "mtime": 1782196692.2358222,
+    "hash": "1f34ad57b8837248cd306d1de87514c7"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\access.ts": {
+    "mtime": 1781772705.1073816,
+    "hash": "abf2c2176107a96ef4872c47c4fc23f0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\demo-content.ts": {
+    "mtime": 1782117502.1868584,
+    "hash": "4662b158470ead0468deb88f4122916c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\documents.ts": {
+    "mtime": 1781772730.2653806,
+    "hash": "573773b66d322c1834c6d1f3c6d9acd0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\local-provider.ts": {
+    "mtime": 1782377187.779015,
+    "hash": "23d9b164a71214d93383333f2fca1c5d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\policy.ts": {
+    "mtime": 1781776199.614357,
+    "hash": "06ac52f1c1d942521dd5f4a1ba32357c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\retrieval.ts": {
+    "mtime": 1781600077.4193761,
+    "hash": "3878f2aa7e64b9dd1e954642fda7bf0e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\role-agents.ts": {
+    "mtime": 1782371709.7208314,
+    "hash": "83d047423136af28caf59999a94e2f0d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\truth-dashboard.ts": {
     "mtime": 1782196205.9795692,
-    "ast_hash": "c0f32c4fd97ca5a8d1625968d8beff0a",
-    "semantic_hash": ""
+    "hash": "c0f32c4fd97ca5a8d1625968d8beff0a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\lib\\private-ai\\types.ts": {
+    "mtime": 1781772696.9573808,
+    "hash": "70173ef9139f34e7e6eb5de4aa3e4d2e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\main.py": {
+    "mtime": 1782375493.4190867,
+    "hash": "e8e82b4ef727b99a5844742cfc9f74e4"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\private_ai_cli.py": {
+    "mtime": 1782375778.8674037,
+    "hash": "2270900ee301b939453e737dd3e91ccd"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\run_flow.py": {
+    "mtime": 1782375493.4260862,
+    "hash": "4cf761860fffd9484bb6b8f11d9291d4"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\run_mcp.py": {
+    "mtime": 1782375493.4260862,
+    "hash": "54e268a4a86ba082af20daeb4864fa4f"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\run_mcp_server.py": {
+    "mtime": 1782375493.4270878,
+    "hash": "401d40af90b15f53a55f559795cce885"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\sandbox_main.py": {
+    "mtime": 1782375493.4280918,
+    "hash": "e845de5ec8886f691578bbed0ad44268"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\setup.py": {
+    "mtime": 1782375493.4290872,
+    "hash": "9684ef2d708604a3db6e310008d4fcc0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\bedrock.py": {
+    "mtime": 1782375493.3520873,
+    "hash": "59eeb6e354485fd0406d3dd876ead8ba"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\config.py": {
+    "mtime": 1782375493.3520873,
+    "hash": "c908a6cf3339c852378cd78eb53f8006"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\exceptions.py": {
+    "mtime": 1782375493.3550894,
+    "hash": "17b69305a21146a1552ab1bc65d53944"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\llm.py": {
+    "mtime": 1782375493.3580885,
+    "hash": "bf2f3ed44ef3c2c2466a4b5fc5705402"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\logger.py": {
+    "mtime": 1782375493.3580885,
+    "hash": "4473a891dae64fa43ca6874eaf959c5b"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\schema.py": {
+    "mtime": 1782375493.3680916,
+    "hash": "109f047c2ceae2fc72fd042bbc22c03f"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\__init__.py": {
+    "mtime": 1782375493.3460877,
+    "hash": "626d2fa2420c3ec23e6424e6b2a9c601"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\base.py": {
+    "mtime": 1782375493.3470893,
+    "hash": "82ce4e3e5b844cd70bc6e947f3b74887"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\browser.py": {
+    "mtime": 1782375493.3480868,
+    "hash": "dcb36a0bc1f54e6d924af8b8595e5aa4"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\data_analysis.py": {
+    "mtime": 1782375493.3480868,
+    "hash": "aed0be08c79ca780683cf35cfb874bdb"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\manus.py": {
+    "mtime": 1782375493.3490882,
+    "hash": "5df20e2fd4530a35ab59d6a9d629632c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\mcp.py": {
+    "mtime": 1782375493.350089,
+    "hash": "4422f5283b62a870370fcfb246c9407c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\react.py": {
+    "mtime": 1782375493.350089,
+    "hash": "f07bb22f7060863aaebe5e5fdb1a375b"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\sandbox_agent.py": {
+    "mtime": 1782375493.350089,
+    "hash": "325470b3fec67d4e70208b5dbb7801e2"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\swe.py": {
+    "mtime": 1782375493.351087,
+    "hash": "6d2f2cce1ea39b4102c074cef54e5604"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\toolcall.py": {
+    "mtime": 1782375493.351087,
+    "hash": "9e484650093871d11b0708a431552070"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\agent\\__init__.py": {
+    "mtime": 1782375493.3460877,
+    "hash": "a771abc729b1402de29dbd187274a1af"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\daytona\\sandbox.py": {
+    "mtime": 1782375493.354095,
+    "hash": "0322338fcb128ce403df3ce28403bd2d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\daytona\\tool_base.py": {
+    "mtime": 1782375493.354095,
+    "hash": "ebe1597d925c6f78b6a1ce6bfc030934"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\flow\\base.py": {
+    "mtime": 1782375493.3560889,
+    "hash": "4036efd69f469e412d24f09832133f55"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\flow\\flow_factory.py": {
+    "mtime": 1782375493.3570883,
+    "hash": "1a45cf5c7e5278e5d9ed604f7f49c6d4"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\flow\\planning.py": {
+    "mtime": 1782375493.3570883,
+    "hash": "2a757c6e53fc6342797f26d20bd04768"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\flow\\__init__.py": {
+    "mtime": 1782375493.3560889,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\mcp\\server.py": {
+    "mtime": 1782375493.359089,
+    "hash": "621642df5bb8c1dd5e66c63fe0f158a3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\mcp\\__init__.py": {
+    "mtime": 1782375493.359089,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\private_ai\\core.py": {
+    "mtime": 1782376984.778694,
+    "hash": "0404209b2b65e37ffb676d32f0d504ba"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\private_ai\\__init__.py": {
+    "mtime": 1782375638.535349,
+    "hash": "dceb2cd7e33c29dec0a100a6839acd7c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\browser.py": {
+    "mtime": 1782375493.3600893,
+    "hash": "41f50a7fec960ec457b3ae1f54220430"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\manus.py": {
+    "mtime": 1782375493.3610878,
+    "hash": "c0a04e36d78da016ad30ab6f7e8bc6a3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\mcp.py": {
+    "mtime": 1782375493.3610878,
+    "hash": "e654baefa2ab86f41ab33e1e04fef8af"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\planning.py": {
+    "mtime": 1782375493.3620892,
+    "hash": "8790d45b2c02219de5ce07c38114ec2d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\swe.py": {
+    "mtime": 1782375493.3620892,
+    "hash": "84469ae58401ed6d159de03522b8c481"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\toolcall.py": {
+    "mtime": 1782375493.3630915,
+    "hash": "06d39a626820c7cb3c675975db87a2e0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\visualization.py": {
+    "mtime": 1782375493.3630915,
+    "hash": "09fd75c2201ce269919a395d557ffb1b"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\prompt\\__init__.py": {
+    "mtime": 1782375493.3600893,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\client.py": {
+    "mtime": 1782375493.3640895,
+    "hash": "e331f0b9335d43404018ee2113de708d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\__init__.py": {
+    "mtime": 1782375493.3640895,
+    "hash": "f75beb6607a93f385549c1b5f20b7262"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\core\\exceptions.py": {
+    "mtime": 1782375493.36509,
+    "hash": "22d170c52020db4e7f9155994aaa82c9"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\core\\manager.py": {
+    "mtime": 1782375493.3660927,
+    "hash": "d8e6a64f8b6d4d05fedded4570339c33"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\core\\sandbox.py": {
+    "mtime": 1782375493.3660927,
+    "hash": "a6559d490f853b75676e0d4591a125ca"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\sandbox\\core\\terminal.py": {
+    "mtime": 1782375493.367086,
+    "hash": "2ce772c311510f2ad4bb74df6fce320a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\ask_human.py": {
+    "mtime": 1782375493.369096,
+    "hash": "7223e2f12c5ee5041204b59e7dd86c02"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\base.py": {
+    "mtime": 1782375493.369096,
+    "hash": "535dfcc4217d9762d72f61f95ec88ec4"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\bash.py": {
+    "mtime": 1782375493.3700871,
+    "hash": "07ea6c8299060e1b7cae1f04a510a2b0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\browser_use_tool.py": {
+    "mtime": 1782375493.3710914,
+    "hash": "d94e1c68d2ce52ccb6f555dc34542846"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\computer_use_tool.py": {
+    "mtime": 1782375493.3810878,
+    "hash": "73245a7d029cd3ee0b32a3bdfa290b0d"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\crawl4ai.py": {
+    "mtime": 1782375493.382089,
+    "hash": "6779b24792c6596486e06db125298920"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\create_chat_completion.py": {
+    "mtime": 1782375493.382089,
+    "hash": "f0194f691b82e4a1ddbe14b378e42e5c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\file_operators.py": {
+    "mtime": 1782375493.3830917,
+    "hash": "05d600541b9bb213c769b872f9bce10c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\mcp.py": {
+    "mtime": 1782375493.384087,
+    "hash": "ef6c84bc009777a20abc1dd30dd2ff87"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\planning.py": {
+    "mtime": 1782375493.384087,
+    "hash": "010eb0c308ddcb7b201a28ae1c50439a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\python_execute.py": {
+    "mtime": 1782375493.3850918,
+    "hash": "34659ab83ab5828c843fee3f8830436a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\str_replace_editor.py": {
+    "mtime": 1782375493.394086,
+    "hash": "473dc118f3e49f53c23ef556cc8595c3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\terminate.py": {
+    "mtime": 1782375493.3950884,
+    "hash": "1e223aa7c4174fceae3ad4b92819ea19"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\tool_collection.py": {
+    "mtime": 1782375493.3950884,
+    "hash": "439f161670daaa400598bfa1fee27311"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\web_search.py": {
+    "mtime": 1782375493.3960886,
+    "hash": "be30cb8aac497ccc7f986da4eecb38f9"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\__init__.py": {
+    "mtime": 1782375493.3680916,
+    "hash": "b75043047a16cb6e22368efe4c093add"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\chart_prepare.py": {
+    "mtime": 1782375493.3750885,
+    "hash": "6844bae20fc9fcfa0270446e8f3f230c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\data_visualization.py": {
+    "mtime": 1782375493.3750885,
+    "hash": "2f424daa3185d1b7e2b846abddcb6be6"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\python_execute.py": {
+    "mtime": 1782375493.378091,
+    "hash": "ca84e777726b930a638e7565843f17cf"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\__init__.py": {
+    "mtime": 1782375493.3740895,
+    "hash": "6d53c3fe8f94a37294ee9a6b2cdd9dc7"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\src\\chartVisualize.ts": {
+    "mtime": 1782375493.378091,
+    "hash": "969ce255a0dd4a10dfcd9a3615204ba7"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\test\\chart_demo.py": {
+    "mtime": 1782375493.3790874,
+    "hash": "3e0b597ba4664a9151eb9594dcc8dffc"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\test\\report_demo.py": {
+    "mtime": 1782375493.3800907,
+    "hash": "ce169ce6d04123864aeb3cfe167bf44b"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\sandbox\\sb_browser_tool.py": {
+    "mtime": 1782375493.3860903,
+    "hash": "89f8a532d8b0227c6ae2d26c7b5c4222"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\sandbox\\sb_files_tool.py": {
+    "mtime": 1782375493.3860903,
+    "hash": "59879fad18d052bf1b6b2337b5db72a7"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\sandbox\\sb_shell_tool.py": {
+    "mtime": 1782375493.3870902,
+    "hash": "3610b3ab108d9ff80429a73cbc1fc7ac"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\sandbox\\sb_vision_tool.py": {
+    "mtime": 1782375493.389088,
+    "hash": "9de9c9c2fdcf7bba18c22d9c578f0f19"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\baidu_search.py": {
+    "mtime": 1782375493.3900883,
+    "hash": "0c38837dbc3701aca64cada509e5effa"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\base.py": {
+    "mtime": 1782375493.3910873,
+    "hash": "29e308f652d52404be442c545dd0633c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\bing_search.py": {
+    "mtime": 1782375493.3910873,
+    "hash": "58d7b765e06f22aba25deb3b585cc29a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\duckduckgo_search.py": {
+    "mtime": 1782375493.3930876,
+    "hash": "cf094b8426ccec43df104a3a9c0569c8"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\google_search.py": {
+    "mtime": 1782375493.3930876,
+    "hash": "0e51300f14de06762a51b7d960c378df"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\search\\__init__.py": {
+    "mtime": 1782375493.3900883,
+    "hash": "46d5c58331d74f9a5e1a3ae867700aac"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\utils\\files_utils.py": {
+    "mtime": 1782375493.3980873,
+    "hash": "ad2f25efbd082287bc85586983e3dba6"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\utils\\logger.py": {
+    "mtime": 1782375493.3980873,
+    "hash": "d2d50173906ed88c3bbfbc1356b9457b"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\utils\\__init__.py": {
+    "mtime": 1782375493.397087,
+    "hash": "21240ec7760a6920667a1d9f83c58292"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\benchmarks\\__init__.py": {
+    "mtime": 1782375493.4110918,
+    "hash": "ffe74324d8847ea9755aa5abd0db43f5"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\__init__.py": {
+    "mtime": 1782375493.4200907,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\agent.py": {
+    "mtime": 1782375493.4230864,
+    "hash": "4d4122e56eeb1298276f6e0ded6291ab"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\agent_executor.py": {
+    "mtime": 1782375493.4240892,
+    "hash": "b871e2fcaf3506b9f01bcb2fb4eeb393"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\main.py": {
+    "mtime": 1782375493.4240892,
+    "hash": "9b5bd32775eb1e32c4e88823a7e47f40"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\__init__.py": {
+    "mtime": 1782375493.4220872,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\tests\\sandbox\\test_client.py": {
+    "mtime": 1782375493.4300911,
+    "hash": "e416bd22b3079ca7bd80f646ab26b718"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\tests\\sandbox\\test_docker_terminal.py": {
+    "mtime": 1782375493.4310904,
+    "hash": "ee8f24705117b30172556a9d84e22ed3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\tests\\sandbox\\test_sandbox.py": {
+    "mtime": 1782375493.4321055,
+    "hash": "812967ed3a2637da28450f6f65e78dc8"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\tests\\sandbox\\test_sandbox_manager.py": {
+    "mtime": 1782375493.4340913,
+    "hash": "cf0f0b3d66f67d1ed29479694a8e2c68"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\agents.md": {
+    "mtime": 1782116459.6293533,
+    "hash": "3b07dfab40f7c88c86971ac7a77cfd52"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\HANDOFF_CONTEXT.txt": {
+    "mtime": 1782210358.5909085,
+    "hash": "01af052413434681b2c2befeaa14a559"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\plan1.txt": {
+    "mtime": 1782199010.736015,
+    "hash": "5a43dd4b3422475ce6d7e104cee15d2f"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\README.md": {
+    "mtime": 1782376070.8344471,
+    "hash": "3b80b0e35a32c861a8881059e218c514"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\SPEC.md": {
+    "mtime": 1782376043.4873717,
+    "hash": "91710fb211928cab3054ccf4abfe8e58"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\CODE_OF_CONDUCT.md": {
+    "mtime": 1782375493.342087,
+    "hash": "7c8388b3230d70f3083dd2a7c0263f39"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\README.md": {
+    "mtime": 1782375493.3440866,
+    "hash": "e3e1ce836e65d5db6579562f436f6124"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\README_ja.md": {
+    "mtime": 1782375493.3440866,
+    "hash": "65ebafe2eff70dfaf078d08005897fc9"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\README_ko.md": {
+    "mtime": 1782375493.3450875,
+    "hash": "8bbb78d95ffdd97d2dade34822585301"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\README_zh.md": {
+    "mtime": 1782375493.3450875,
+    "hash": "06fdd4b7f7f4b88b98d2069a6d84e9ac"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\requirements.txt": {
+    "mtime": 1782375493.4250896,
+    "hash": "140ba22e1fe7591befafecd1f67d7381"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\daytona\\README.md": {
+    "mtime": 1782375493.3530898,
+    "hash": "0761c9dc8b7d6223f5144fb179092da5"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\README.md": {
+    "mtime": 1782375493.3710914,
+    "hash": "55b20e6e4915af3828b230c5d372253f"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\README_ja.md": {
+    "mtime": 1782375493.372088,
+    "hash": "ff4c2a0067df739d12a72329b1f47e75"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\README_ko.md": {
+    "mtime": 1782375493.372088,
+    "hash": "10af18820db6c66117bf71a607e6b6a5"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\app\\tool\\chart_visualization\\README_zh.md": {
+    "mtime": 1782375493.3740895,
+    "hash": "f2562ccfe1bdb78d7c9f63720d30862e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\readme.md": {
+    "mtime": 1782375493.4190867,
+    "hash": "8c6659617dad55dd8780bbdb714d7c33"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\japan-travel-plan\\japan_travel_guide_instructions.txt": {
+    "mtime": 1782375493.412086,
+    "hash": "8f88ddcb738a62f36ed21bfbcb6a4249"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\japan-travel-plan\\japan_travel_handbook.html": {
+    "mtime": 1782375493.412086,
+    "hash": "91fa69d15214ea8545b14ea36dd77020"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\japan-travel-plan\\japan_travel_handbook_mobile.html": {
+    "mtime": 1782375493.4140913,
+    "hash": "bb8fa1fcc7feabe0b6387c42e61535ed"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\japan-travel-plan\\japan_travel_handbook_print.html": {
+    "mtime": 1782375493.4150872,
+    "hash": "38a91c16dcc880bb1ab1992e21d8c8dd"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\README.md": {
+    "mtime": 1782375493.421086,
+    "hash": "b63d1a27c94b7919fc61bf95686fcf93"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\protocol\\a2a\\app\\README_zh.md": {
+    "mtime": 1782375493.4220872,
+    "hash": "9777311627879a16c07a1a90d7c38ee1"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\workspace\\example.txt": {
+    "mtime": 1782375493.43509,
+    "hash": "d9c1098cf3c09c85ec36db80c57c598a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\context.md": {
+    "mtime": 1781772358.4314413,
+    "hash": "3f8a68d02b61a89afc22310c6b006ed0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\accounting\\accounts-receivable-aging.md": {
+    "mtime": 1781772358.4454422,
+    "hash": "ca850a1880ffdeec04ef629ae37eead0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\accounting\\payroll-and-labor-costs.md": {
+    "mtime": 1781772358.4434457,
+    "hash": "7c1d0744bd6eb39b5618208701890923"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\accounting\\unit-economics-and-margin.md": {
+    "mtime": 1781772358.4464414,
+    "hash": "2b2f0c85809eb5503186621e259b3a15"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\director\\board-risk-notes.md": {
+    "mtime": 1781772358.4404464,
+    "hash": "59277a5d80077a317316c387aa37bd1a"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\director\\customer-and-margin-review.md": {
+    "mtime": 1781772358.4364426,
+    "hash": "5cdb8269e06a18b17f1460a56012396e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\director\\strategy-and-kpis.md": {
+    "mtime": 1781772358.435442,
+    "hash": "f30638366b12eff330dafe1d1dc7779c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\inventory\\inventory-control-policy.md": {
+    "mtime": 1781772358.4644403,
+    "hash": "962509cc7fa2050a87514e2315c97db3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\inventory\\supplier-list-and-lead-times.md": {
+    "mtime": 1781772358.466442,
+    "hash": "3b23cdf25cbc1ca83d9f15b0ecd58526"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\maintenance\\machine-downtime-log.md": {
+    "mtime": 1781772358.4694407,
+    "hash": "c9c2b28f6cb523122207d114259b4045"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\maintenance\\preventive-maintenance-plan.md": {
+    "mtime": 1781772358.467441,
+    "hash": "0414d5c4d8cb3e0cd3359a5db2648c89"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\production\\bom-product-apc-100.md": {
+    "mtime": 1781772358.4534407,
+    "hash": "5a20b1f9e346f0f109d13c372b48963c"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\production\\production-schedule.md": {
+    "mtime": 1781772358.454444,
+    "hash": "26d9315278392da21d277cf587540cfc"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\production\\work-order-process.md": {
+    "mtime": 1781772358.4524403,
+    "hash": "f2c65f7f46bf77dce576b03568ec1ba0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\quality\\inspection-checklist.md": {
+    "mtime": 1781772358.456441,
+    "hash": "4431515b76de2e566fa9d06ccdecb598"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\quality\\nonconformance-and-capa.md": {
+    "mtime": 1781772358.4574418,
+    "hash": "901b9cc64c0bf2aa10290b14bcd3ebe1"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\quality\\quality-manual-summary.md": {
+    "mtime": 1781772358.4554412,
+    "hash": "a874894bda3b99e929efe00e1270d7af"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\safety\\machine-guarding-and-ppe.md": {
+    "mtime": 1781772358.4624512,
+    "hash": "4329046eb9f296e4f44883fac880785e"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\safety\\safety-program.md": {
+    "mtime": 1781772358.4614532,
+    "hash": "d8a95920016fa87b886056796b3ccdf3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\sales\\crm-opportunities.md": {
+    "mtime": 1781772358.4504404,
+    "hash": "c262bf5a46b6379668caa5a5d12ac8f0"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\sales\\customer-faq.md": {
+    "mtime": 1781772358.4494417,
+    "hash": "2f0c54463b65055c5448b9cc28fce804"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\sales\\pricing-sheet.md": {
+    "mtime": 1781772358.4484403,
+    "hash": "21ea44ba733d27134a89854f0bf821d2"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\shared\\company-overview.md": {
+    "mtime": 1781772358.4324424,
+    "hash": "24a9a479891b12ad68408232e6a61a23"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\shared\\customer-commitments.md": {
+    "mtime": 1781772358.434442,
+    "hash": "9c1be624209820a1d614138ed5fdf3a6"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\private-ai-docs\\aurora-precision-components\\shared\\product-catalog.md": {
+    "mtime": 1781772358.434442,
+    "hash": "5a7b631b47be67451b2bf7522e65b308"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\assets\\community_group.png": {
+    "mtime": 1782375493.4000876,
+    "hash": "1b607ce445fe16f8e731c8e048c419c3"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\assets\\logo.jpg": {
+    "mtime": 1782375493.4020877,
+    "hash": "6bf431285bf2cc39aa4afb84a39a8681"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\pictures\\japan-travel-plan-1.png": {
+    "mtime": 1782375493.4170885,
+    "hash": "838565d88d16f4c9a6106870aaa43483"
+  },
+  "C:\\Users\\oat36\\Desktop\\project\\enteprenuer_agent\\openmanus\\examples\\use_case\\pictures\\japan-travel-plan-2.png": {
+    "mtime": 1782375493.4180884,
+    "hash": "39aaf3ce6bf73a8cca8dd70cc1804546"
   }
 }

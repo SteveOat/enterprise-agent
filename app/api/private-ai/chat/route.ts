@@ -1,17 +1,18 @@
 import {
-  convertToModelMessages,
   safeValidateUIMessages,
-  streamText,
   type UIMessage
 } from "ai";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { runPrivateAiChatGraph } from "@/lib/agents/private-ai";
 import {
-  getPrivateAiLanguageModel,
+  type OpenManusChatResult,
+  runOpenManusPrivateAi
+} from "@/lib/openmanus-private-ai";
+import {
   LocalAiRuntimeConfigSchema,
-  PrivateAiProviderConfigurationError
+  PrivateAiProviderConfigurationError,
+  validateLocalAiRuntimeConfig
 } from "@/lib/private-ai/local-provider";
 import {
   PrivateAiModelProviderSchema,
@@ -49,6 +50,12 @@ export async function POST(request: Request) {
     );
   }
 
+  const localConfigError = getLocalConfigError(parsedRequest.data);
+
+  if (localConfigError) {
+    return NextResponse.json({ error: localConfigError }, { status: 400 });
+  }
+
   const validatedMessages = await safeValidateUIMessages<UIMessage>({
     messages: parsedRequest.data.messages
   });
@@ -80,41 +87,24 @@ export async function POST(request: Request) {
   }
 
   try {
-    const graphRun = await runPrivateAiChatGraph({
+    const chatResult = await runOpenManusPrivateAi<OpenManusChatResult>("chat", {
       role: parsedRequest.data.role,
-      question: userText
-    });
-    const modelMessages = await convertToModelMessages(uiMessages);
-    const result = streamText({
-      model: getPrivateAiLanguageModel({
-        provider: parsedRequest.data.provider,
-        localConfig: parsedRequest.data.localConfig
-      }),
-      system: graphRun.systemPrompt,
-      messages: modelMessages,
-      temperature: 0.2,
-      maxOutputTokens: 900
+      provider: parsedRequest.data.provider,
+      localConfig: parsedRequest.data.localConfig,
+      messages: uiMessages
     });
 
-    return result.toUIMessageStreamResponse({
-      originalMessages: uiMessages,
-      sendReasoning: false,
-      onError: (error) => {
-        console.error("Private AI chat failed", error);
-        return parsedRequest.data.provider === "local"
-          ? "The local AI endpoint could not respond. Confirm Ollama is running and the configured model is pulled."
-          : "The Grok API could not respond. Confirm XAI_API_KEY is configured and the selected xAI model is available.";
-      }
-    });
+    return createUiMessageStreamResponse(chatResult.answer);
   } catch (error) {
     console.error("Private AI route failed", error);
 
-    if (error instanceof PrivateAiProviderConfigurationError) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
     return NextResponse.json(
-      { error: "Private AI chat failed. Please try again." },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Private AI chat failed. Please try again."
+      },
       { status: 500 }
     );
   }
@@ -125,4 +115,71 @@ function getTextFromUiMessage(message: UIMessage): string {
     .filter((part) => part.type === "text")
     .map((part) => part.text)
     .join("");
+}
+
+function createUiMessageStreamResponse(answer: string): Response {
+  const encoder = new TextEncoder();
+  const textId = `text-${crypto.randomUUID()}`;
+
+  return new Response(
+    new ReadableStream({
+      start(controller) {
+        enqueueEvent(controller, encoder, { type: "start" });
+        enqueueEvent(controller, encoder, { type: "start-step" });
+        enqueueEvent(controller, encoder, { type: "text-start", id: textId });
+
+        for (const delta of chunkAnswer(answer)) {
+          enqueueEvent(controller, encoder, {
+            type: "text-delta",
+            id: textId,
+            delta
+          });
+        }
+
+        enqueueEvent(controller, encoder, { type: "text-end", id: textId });
+        enqueueEvent(controller, encoder, { type: "finish-step" });
+        enqueueEvent(controller, encoder, {
+          type: "finish",
+          finishReason: "stop"
+        });
+        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+        controller.close();
+      }
+    }),
+    {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive"
+      }
+    }
+  );
+}
+
+function enqueueEvent(
+  controller: ReadableStreamDefaultController<Uint8Array>,
+  encoder: TextEncoder,
+  event: Record<string, unknown>
+) {
+  controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+}
+
+function chunkAnswer(answer: string): string[] {
+  return answer.match(/\S+\s*/g) || [answer];
+}
+
+function getLocalConfigError(input: z.infer<typeof PrivateAiChatRequestSchema>) {
+  if (input.provider !== "local") {
+    return "";
+  }
+
+  try {
+    validateLocalAiRuntimeConfig(input.localConfig);
+    return "";
+  } catch (error) {
+    if (error instanceof PrivateAiProviderConfigurationError) {
+      return error.message;
+    }
+    return "Invalid local AI runtime configuration.";
+  }
 }
