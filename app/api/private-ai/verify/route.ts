@@ -16,6 +16,10 @@ export async function GET() {
     role: "Accountant",
     question: verificationQuestion
   });
+  const directorGraph = await runPrivateAiChatGraph({
+    role: "Director",
+    question: verificationQuestion
+  });
   const salesChunks = salesGraph.chunks;
   const accountantChunks = accountantGraph.chunks;
   const salesPrompt = salesGraph.systemPrompt;
@@ -49,6 +53,11 @@ export async function GET() {
   return NextResponse.json({
     ok: checks.every((check) => check.pass),
     checks,
+    traces: {
+      Director: directorGraph.trace,
+      Accountant: accountantGraph.trace,
+      Sales: salesGraph.trace
+    },
     generatedAt: new Date().toISOString()
   });
 }

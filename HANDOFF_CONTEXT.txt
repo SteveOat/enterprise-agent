@@ -1,0 +1,168 @@
+Project: Private AI Document Demo (Role-First OpenWebUI-style)
+
+1. Overall Purpose
+This is a focused, presentation-ready demo that proves role-based access control over sensitive company documents using a private AI setup.
+
+Key claims it demonstrates:
+- Director, Accountant, and Sales roles each see only their allowed documents.
+- Blocked documents are filtered before retrieval and before being put into the LLM prompt.
+- Sales cannot see Accountant payroll, tax, or unit-margin data.
+- The same chat UI can use either:
+  - Grok API (xAI), or
+  - A local/self-hosted model via Ollama (OpenAI-compatible endpoint).
+- Each role has its own distinct AI agent personality (Director Agent, Accountant Agent, Sales Agent).
+- There is a "Source of Truth" UI (dashboard) built from the actual Markdown files so users can inspect what the agent is allowed to see.
+
+The project is deliberately NOT the old Entrepreneur Context Agent SaaS. It has been stripped down to this private-AI + role-separation demo.
+
+2. High-Level Architecture
+Frontend:
+- Next.js 16 App Router + TypeScript + Tailwind
+- Clean role-first landing: only 3 role cards (Director / Accountant / Sales)
+- After picking a role → minimal centered chatbox (OpenWebUI style)
+- Top bar has:
+  - Role pill
+  - Model selector (Grok vs Ollama/External)
+  - Buttons that open drawers: Documents, Access proof, Model settings
+- "Source of Truth" sidebar/drawer (from truth-dashboard) can be connected so the user can inspect the real company data while chatting.
+
+Backend / API:
+- POST /api/private-ai/chat – main chat endpoint (uses Vercel AI SDK + LangGraph)
+- GET/POST /api/private-ai/status – check if Grok or local model is reachable
+- GET /api/private-ai/verify – deterministic role-separation proof (Sales should be blocked from Accountant data)
+
+Core Logic (LangGraph):
+Located mainly in:
+- lib/agents/private-ai.ts (the main graph)
+- lib/private-ai/
+
+Graph flow roughly:
+1. role_check – build access proof for the chosen role
+2. policy_gate – quick hard rule (e.g. Sales asking about payroll/tax → denied)
+3. retrieval – fetch only chunks the role is allowed to see
+4. route_agent – pick the correct role agent profile
+5. <role>_agent (director_agent / accountant_agent / sales_agent) – build the system prompt using the role personality + allowed chunks
+6. output_guardrail – final safety / citation rules
+
+Each role agent gets a personalized system prompt (see createPrivateAiSystemPrompt in lib/private-ai/local-provider.ts). The prompt includes:
+- Role name, mission, personality, answer style, and a natural greeting
+- Strict rules for greetings vs real business questions
+- "I cannot answer that from documents available to the X role." as the refusal sentence
+- Only the allowed source excerpts are injected
+
+3. Role Agents (Personalities)
+Defined in: lib/private-ai/role-agents.ts
+
+- Director Agent
+  - Strategic, risk-aware, decision-focused
+  - Talks about company-wide risks, margins, customers, operating priorities
+  - Natural greeting style provided
+
+- Accountant Agent
+  - Precise, control-focused, compliance-aware
+  - Talks about payroll, tax, invoices, costs, controls, margins
+  - Natural greeting style provided
+
+- Sales Agent
+  - Customer-facing, practical, sales-safe
+  - Talks about pricing, lead time, FAQs, customer responses
+  - Must refuse restricted finance questions
+  - Natural greeting style provided
+
+These personalities are injected into the system prompt so the model stays in character even for "hi" / "who are you?" messages.
+
+4. Document Access & Filtering
+- Documents live in: private-ai-docs/aurora-precision-components/
+- Categories roughly: shared, director, accounting, sales, production, quality, etc.
+- lib/private-ai/access.ts → buildAccessProof(role) tells which docs/categories a role can see.
+- lib/private-ai/policy.ts → isRestrictedAccountingQuestion (hard block for Sales on payroll/tax/etc.)
+- Retrieval only returns chunks the current role is allowed to see.
+- The system prompt only receives those allowed chunks.
+
+5. Models / Providers
+Two providers are supported:
+
+Local / External (Ollama or any OpenAI-compatible server)
+- Uses @ai-sdk/openai-compatible
+- Default in this setup: http://localhost:11434 + model deepseek-r1:1.5b
+- Can be overridden at runtime via the "Model settings" drawer (no need to edit .env)
+- The UI now auto-defaults to local Ollama with the exact values the user requested.
+
+Important:
+- When using local, the chat request and status check send the exact localConfig (baseURL + model) so it doesn't rely on .env at runtime for the demo.
+- The app can run fully offline once the model is pulled in Ollama.
+
+6. Current UI Structure (Minimal Clean Version)
+- Landing: only role cards. Nothing else.
+- After role selection:
+  - Very clean chat area (centered)
+  - Top bar only: Change role, Role pill, Model selector, Documents / Access proof / Model settings buttons
+  - All extra info lives in drawers that open from the top bar
+- Source of Truth dashboard (truth-dashboard + source-of-truth.tsx) exists and can be re-connected to a sidebar/button so the user can inspect the real company data while chatting with the agent.
+
+7. Key Files & Folders (for hand-over)
+
+Frontend
+- app/private-ai/page.tsx – loads access proofs + truth dashboards + provider config, passes to demo
+- app/private-ai/private-ai-demo.tsx – main UI (role selection + minimal chat + drawers)
+- components/private-ai/source-of-truth.tsx – SourceOfTruthSidebar + SourceOfTruthDrawer (the "inspect real data" UI)
+- components/ai-elements/message.tsx – message rendering
+
+Backend / API
+- app/api/private-ai/chat/route.ts – main chat (LangGraph + streamText)
+- app/api/private-ai/status/route.ts – health check for Grok or local
+- app/api/private-ai/verify/route.ts – deterministic role separation proof
+
+Core Logic
+- lib/agents/private-ai.ts – LangGraph definition (role_check, policy_gate, retrieval, route_agent, role subgraphs, guardrail)
+- lib/private-ai/local-provider.ts – model selection (Grok vs local), system prompt builder (createPrivateAiSystemPrompt), status checks
+- lib/private-ai/role-agents.ts – Director / Accountant / Sales agent profiles + personalities + greetings
+- lib/private-ai/policy.ts – isRestrictedAccountingQuestion
+- lib/private-ai/access.ts – buildAccessProof, category access rules
+- lib/private-ai/truth-dashboard.ts – builds the structured "Source of Truth" data from Markdown (metrics, tables, insights)
+- lib/private-ai/documents.ts – loads the Markdown corpus
+
+Documents
+- private-ai-docs/aurora-precision-components/ (the actual mock company data)
+
+Config
+- .env / .env.example – XAI keys + LOCAL_AI_BASE_URL / MODEL
+- Currently tuned for local: http://localhost:11434 + deepseek-r1:1.5b
+
+8. Current Behavior for Small Talk vs Real Questions
+- "hi", "hello", "who are you?", thanks, etc. → should be answered warmly in the chosen role's personality (using the greeting style from role-agents.ts). No refusal.
+- Real business questions → answered only from allowed source chunks. If not in the chunks → "I cannot answer that from documents available to the X role."
+- The system prompt is written to force the model to stay in character as the specific role agent.
+
+9. Current Defaults (as of latest changes)
+- Starts directly in "local" provider (Ollama)
+- Hardcoded to:
+  - Base URL: http://localhost:11434
+  - Model: deepseek-r1:1.5b
+- Each chat request and status check sends this config explicitly when using local.
+
+10. What Was Stripped Out
+- Old SaaS flows (onboarding, artifacts, full dashboard, tasks, context forms, etc.)
+- Supabase, Drizzle, Postgres
+- Vercel Blob, document upload
+- Old chat windows and sidebars from the SaaS version
+- The UI was reduced to the clean role-first + minimal chat experience
+
+11. How to Run (for the person receiving this)
+1. Have Ollama running with deepseek-r1:1.5b pulled.
+2. npm install
+3. Set up .env (can be minimal, since we're defaulting to local).
+4. npm run dev
+5. Go to http://localhost:3000 or /private-ai
+6. Pick a role → chat
+7. Use top bar buttons (Documents, Access proof, Model settings) for extra info
+8. (Optional) reconnect Source of Truth sidebar/drawer if you want to show the real data side-by-side
+
+12. Important Notes for Future Work / ChatGPT
+- The LangGraph is the source of truth for access control. Do not bypass it.
+- System prompts are role-specific and quite strict — changes here have big impact on behavior.
+- The truth-dashboard + source-of-truth components are the "inspect the real data" part of the demo.
+- Keep the greeting vs business question distinction clear in the prompt.
+- Local provider config can be driven from the UI at runtime; don't assume .env is the only source.
+
+This should be enough context to continue development or explain the demo to someone else.

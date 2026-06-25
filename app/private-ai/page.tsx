@@ -31,7 +31,6 @@ export default function PrivateAiPage() {
   return (
     <PrivateAiDemo
       accessProofByRole={accessProofByRole}
-      documents={documents}
       providerConfig={{
         local: {
           baseURL: localConfig.baseURL,
