@@ -1,0 +1,56 @@
+# Open-WebUI-Style Role-First Private AI Demo
+
+## Summary
+Redesign the app so `/` and `/private-ai` first show only a role-selection screen. After clicking `Director`, `Accountant`, or `Sales`, the page transitions into a minimal Open WebUI-inspired chat workspace with role-scoped document access already applied. We will borrow the UX pattern, not embed the full Open WebUI app, because the current Next.js/LangGraph backend already owns the critical RBAC proof. Open WebUI itself is a large self-hosted AI platform with Ollama/OpenAI-compatible API support, RBAC, RAG, and external Ollama URL configuration, which makes it a good design reference but too heavy to integrate directly for this POC: [Open WebUI repo](https://github.com/open-webui/open-webui).
+
+## Key Changes
+- Make the starting screen extremely quiet: product name plus three role cards only. No provider status, access proof, demo kit, pipeline trace, or document details before a role is selected.
+- Replace the current information-heavy console with an Open WebUI-inspired working chat UI: compact header, centered chat thread, bottom composer, subtle role/model pills, and a small icon/button area for hidden controls.
+- Move all non-chat material behind buttons/drawers:
+  - `Documents` shows visible and blocked document scopes for the selected role.
+  - `Access proof` shows deterministic proof and LangGraph pipeline trace.
+  - `Demo kit` shows offer, script, stack, risks, prospects, and pass/fail.
+  - `Model settings` shows provider and runtime Ollama config.
+- Preserve the existing server-side security behavior: role is still validated server-side, LangGraph still runs role check, policy gate, retrieval, prompt assembly, and guardrail, and blocked document text never enters retrieval or prompt construction.
+- Add a simple CSS-only transition from role cards into chat; no new animation dependency.
+
+## Interfaces
+- Extend `POST /api/private-ai/chat` with optional runtime local model config:
+  - `{ provider: "local" | "xai", role, messages, localConfig?: { baseURL, model, apiKey? } }`
+  - `localConfig` is used only when `provider === "local"`.
+- Keep existing `GET /api/private-ai/status?provider=local|xai` for env-based status.
+- Add `POST /api/private-ai/status` for runtime model checks without putting API keys in the URL:
+  - `{ provider: "local" | "xai", localConfig?: { baseURL, model, apiKey? } }`
+  - Response keeps the existing status shape.
+- Runtime Ollama settings:
+  - Default from `.env`: `LOCAL_AI_BASE_URL`, `LOCAL_AI_MODEL`, `LOCAL_AI_API_KEY`.
+  - Presenter can override `baseURL` and `model` in the hidden settings drawer.
+  - Presenter-entered API key stays in React state only, not localStorage.
+  - Base URL/model may persist in localStorage for convenience.
+- Server validation:
+  - Zod validates provider, role, messages, model, and URL.
+  - URL accepts only `http` or `https`.
+  - Reject URL credentials, query strings, hashes, empty model names, and obvious metadata/link-local targets.
+  - Normalize pasted Ollama roots like `http://host:11434` to `http://host:11434/v1`; keep explicit `/v1` URLs unchanged.
+- No ChatGPT Apps SDK or MCP app changes in this pass; the mentioned `chatgpt-apps` skill is not the right surface unless we later package this as a ChatGPT App.
+
+## Test Plan
+- Run `npm run typecheck`, `npm run lint`, and `npm run build`.
+- Runtime checks:
+  - `/` and `/private-ai` initially show only the role-selection experience.
+  - Clicking `Sales` enters chat with Sales role applied and no visible excess panels.
+  - `Change role` returns to role selection and resets chat/input.
+  - `Documents`, `Access proof`, `Demo kit`, and `Model settings` open only when clicked.
+  - `/api/private-ai/verify` still returns `ok: true`.
+  - Sales payroll/tax/unit-margin query refuses and shows no Accountant citations.
+  - Accountant payroll/overtime query answers with Accountant sources.
+  - Grok provider still works when `XAI_API_KEY` is configured.
+  - Runtime external Ollama URL works through the settings drawer when reachable.
+  - Invalid local model URL returns a clean validation error and does not break the UI.
+  - Desktop and mobile layouts have no horizontal overflow.
+
+## Assumptions
+- We use Open WebUI as UX inspiration only, not as a dependency, fork, iframe, or sidecar service.
+- This remains a no-login prototype; role selection is demo state, not production auth.
+- Runtime external Ollama configuration is for demo flexibility, not a production multi-tenant security model.
+- The old SaaS MVP, database, uploads, vector search, and production auth stay out of scope.

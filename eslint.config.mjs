@@ -6,6 +6,7 @@ export default [
     ignores: [
       ".next/**",
       "node_modules/**",
+      "openmanus/**",
       "drizzle/**",
       "next-env.d.ts"
     ]

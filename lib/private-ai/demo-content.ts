@@ -1,5 +1,4 @@
 export type PrivateAiSectionId =
-  | "demo"
   | "offer"
   | "script"
   | "stack"
@@ -7,11 +6,10 @@ export type PrivateAiSectionId =
   | "prospects"
   | "criteria";
 
-export const PRIVATE_AI_SECTIONS: Array<{
+export const DEMO_KIT_SECTIONS: Array<{
   id: PrivateAiSectionId;
   label: string;
 }> = [
-  { id: "demo", label: "Demo" },
   { id: "offer", label: "Offer" },
   { id: "script", label: "Script" },
   { id: "stack", label: "Stack" },
@@ -74,6 +72,10 @@ export const TECH_STACK = [
   {
     title: "UI",
     body: "Next.js App Router, TypeScript, Tailwind, and AI SDK streaming chat."
+  },
+  {
+    title: "Agent Workflow",
+    body: "LangGraph runs the role check, policy gate, retrieval, prompt assembly, and output guardrail nodes inside the Next.js API route."
   },
   {
     title: "Storage",
